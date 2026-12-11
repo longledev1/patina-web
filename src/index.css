@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-pure-white: #FFFFFF;
+  --color-pure-black: #000000;
+  --color-off-white: #F9F9F9;
+  --color-studio-gray: #F7F7F7;
+  --color-hairline: #E5E5E5;
+  --color-dark-border: #1A1A1A;
+  --color-muted-text: #737373;
+  --background: #FFFFFF;
+  --foreground: #000000;
+  --color-foreground: #FFFFFF;
+  --color-muted-foreground: #9CA3AF;
+  --card: #FFFFFF;
+  --card-foreground: #000000;
+  --muted: #F5F5F5;
+  --muted-foreground: #737373;
+  --border: #E5E5E5;
+  --ring: #000000;
+  --max-width-luxury: 1750px;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--color-pure-white);
+  color: var(--color-pure-black);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Kỷ luật góc vuông tuyệt đối (Zero Border-Radius) theo DESIGN_SYSTEM.md */
+*,
+*::before,
+*::after {
+  border-radius: 0px !important;
+}
+
+/* Miễn trừ hình học vật lý của thanh treo áo 3D (xào treo kim loại hình trụ tròn, móc xào, ốc vít) */
+[data-rail],
+[data-rail] *,
+[data-slot="clothing-rail-hero"] svg circle,
+[data-slot="clothing-rail-hero"] svg ellipse,
+.preserve-radius {
+  border-radius: 9999px !important;
+}
+
+[data-bracket] {
+  border-radius: 3px !important;
+}
+
+/* ==========================================================================
+   HIGH-FASHION EDITORIAL DESIGN SYSTEM COMPONENTS & TOKENS
+   ========================================================================== */
+@layer components {
+  /* Layout & Containers */
+  .container-luxury {
+    width: 100%;
+    max-width: var(--max-width-luxury, 1750px);
+    margin-left: auto;
+    margin-right: auto;
+    @apply px-6 sm:px-10 lg:px-14;
+  }
+
+  .container-editorial {
+    @apply w-full max-w-4xl mx-auto px-6 text-center;
+  }
+
+  .section-padding {
+    @apply py-28 sm:py-36;
+  }
+
+  /* Buttons */
+  .btn-hairline-light {
+    letter-spacing: 0.2em;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-none border border-black bg-transparent text-black px-4 py-2 text-xs uppercase font-semibold transition-colors duration-300 hover:bg-black hover:text-white select-none;
+  }
+
+  .btn-hairline-dark {
+    letter-spacing: 0.2em;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-none border border-white bg-transparent text-white px-4 py-2 text-xs uppercase font-semibold transition-colors duration-300 hover:bg-white hover:text-black select-none;
+  }
+
+  .btn-monolith-black {
+    letter-spacing: 0.25em;
+    @apply relative inline-flex items-center justify-center gap-3 rounded-none border border-black bg-black px-9 py-4 font-sans text-xs font-semibold uppercase text-white transition-all duration-300 hover:bg-neutral-900 active:bg-neutral-800 select-none;
+  }
+
+  .btn-monolith-white {
+    letter-spacing: 0.25em;
+    @apply relative inline-flex items-center justify-center gap-3 rounded-none border border-white bg-white px-10 py-4 font-sans text-xs font-semibold uppercase text-black transition-all duration-300 hover:bg-neutral-200 select-none;
+  }
+
+  /* Headings & Editorial Typography */
+  .heading-hero {
+    letter-spacing: 0.18em;
+    @apply font-serif text-4xl sm:text-6xl uppercase font-medium leading-none;
+  }
+
+  .heading-editorial-xl {
+    letter-spacing: 0.18em;
+    @apply font-serif text-4xl sm:text-6xl lg:text-7xl uppercase leading-tight font-light;
+  }
+
+  .heading-editorial-lg {
+    letter-spacing: 0.16em;
+    @apply font-serif text-3xl sm:text-5xl lg:text-6xl uppercase leading-tight font-light;
+  }
+
+  .heading-editorial-md {
+    letter-spacing: 0.14em;
+    @apply font-serif text-2xl sm:text-3xl lg:text-4xl uppercase font-normal;
+  }
+
+  .body-editorial {
+    letter-spacing: 0.25em;
+    @apply font-sans text-xs sm:text-sm uppercase text-neutral-400 max-w-2xl mx-auto leading-relaxed font-light;
+  }
+
+  .label-eyebrow {
+    letter-spacing: 0.25em;
+    @apply font-sans text-[10px] sm:text-[11px] uppercase font-medium;
+  }
+
+  /* Navigation & Micro-interactions */
+  .nav-underline {
+    @apply absolute bottom-0 left-0 w-full h-[1.5px] scale-x-0 transition-transform duration-300 origin-left;
+  }
+  .group:hover .nav-underline {
+    @apply scale-x-100;
+  }
+}
